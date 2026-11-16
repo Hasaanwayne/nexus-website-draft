@@ -1164,3 +1164,7 @@ a.chip{transition:background-color .16s ease,color .16s ease,border-color .16s e
 .team-more .t-h4{font-size:min(var(--t-h4),16.5cqi)}
 .table td:first-child{overflow-wrap:normal;white-space:nowrap}
 @media (max-width:699px){.foot-cols > div:last-child{grid-column:1 / -1}.foot-cols a[href^="mailto:"]{overflow-wrap:normal}}
+
+/* logo strips with two marks (Asia corridor, after S-Tron moved to past events only, 17 Nov 2026) */
+@media (min-width:900px){.logos:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.logos:has(> :nth-child(2):last-child) > li:last-child:nth-child(odd){grid-column:auto}
