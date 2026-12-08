@@ -15,6 +15,12 @@
      (setting both would count every visit twice). Both empty = nothing loads. */
   var GTM_CONTAINER_ID = ''; /* NEXUS container. Loads only after a visitor accepts analytics cookies */
   var GA_MEASUREMENT_ID = ''; /* e.g. 'G-XXXXXXXXXX', only if Tag Manager is not used */
+  /* Paid campaigns (Mark, 7 Dec 2026): both load only after a visitor accepts marketing cookies. Empty = nothing loads.
+     They can also be set up inside Tag Manager instead, firing on the "marketing_consent" and "business_plan_submit" events. */
+  var LINKEDIN_PARTNER_ID = '';          /* LinkedIn Insight Tag partner ID, e.g. '1234567' */
+  var LINKEDIN_CONVERSION_ID = '';       /* LinkedIn conversion ID for a business plan enquiry */
+  var GOOGLE_ADS_ID = '';                /* e.g. 'AW-123456789' */
+  var GOOGLE_ADS_CONVERSION_LABEL = '';  /* the conversion label for a business plan enquiry */
   /* Where every form posts (functions/api/enquiry.js on Cloudflare). Empty = draft mode: nothing is sent. */
   var ENQUIRY_ENDPOINT = '';
   var CONSENT_KEY = 'nexus-consent';
@@ -177,6 +183,7 @@
   }
   var consent = readConsent();
   function analyticsAllowed() { return !!(consent && consent.analytics); }
+  function marketingAllowed() { return !!(consent && consent.marketing); }
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -289,7 +296,39 @@
     field.dispatchEvent(new Event('change', { bubbles: true }));
   });
 
+  var adsLoaded = false;
+  function loadMarketing() {
+    if (adsLoaded || !marketingAllowed()) return;
+    adsLoaded = true;
+    window.dataLayer.push({ event: 'marketing_consent' });
+    window.gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied' });
+    if (GOOGLE_ADS_ID) {
+      var g = doc.createElement('script');
+      g.async = true;
+      g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GOOGLE_ADS_ID);
+      doc.head.appendChild(g);
+      window.gtag('js', new Date());
+      window.gtag('config', GOOGLE_ADS_ID);
+    }
+    if (LINKEDIN_PARTNER_ID) {
+      window._linkedin_partner_id = LINKEDIN_PARTNER_ID;
+      window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+      window._linkedin_data_partner_ids.push(LINKEDIN_PARTNER_ID);
+      if (!window.lintrk) { window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); }; window.lintrk.q = []; }
+      var l = doc.createElement('script');
+      l.async = true;
+      l.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
+      doc.head.appendChild(l);
+    }
+  }
+  /* a successful business plan enquiry: one conversion for each advertising tag the visitor has allowed */
+  function trackConversion() {
+    if (!marketingAllowed()) return;
+    if (GOOGLE_ADS_ID && GOOGLE_ADS_CONVERSION_LABEL) window.gtag('event', 'conversion', { send_to: GOOGLE_ADS_ID + '/' + GOOGLE_ADS_CONVERSION_LABEL });
+    if (LINKEDIN_CONVERSION_ID && window.lintrk) window.lintrk('track', { conversion_id: LINKEDIN_CONVERSION_ID });
+  }
   function applyConsent() {
+    loadMarketing();
     if (analyticsAllowed()) {
       rememberFirstTouch();
       loadAnalytics();
@@ -304,8 +343,10 @@
       stopAnalytics();
     }
   }
-  function saveConsent(analytics) {
-    consent = { v: CONSENT_VERSION, analytics: !!analytics, at: new Date().toISOString() };
+  function saveConsent(analytics, marketing) {
+    var hadMarketing = marketingAllowed();
+    consent = { v: CONSENT_VERSION, analytics: !!analytics, marketing: !!marketing, at: new Date().toISOString() };
+    if (hadMarketing && !marketing) { try { window.gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied' }); } catch (e) {} }
     setItem('localStorage', CONSENT_KEY, JSON.stringify(consent));
     applyConsent();
   }
@@ -320,10 +361,11 @@
     banner.hidden = true;
     banner.innerHTML =
       '<p class="cookie-title" id="cookie-title">Cookies on this site</p>' +
-      '<p>We use necessary cookies to make this site work. With your permission we would also use analytics cookies to see how the site is used. <a class="link" href="cookies.html">Cookie Policy</a></p>' +
+      '<p>We use necessary cookies to make this site work. With your permission we would also use analytics cookies to see how the site is used, and marketing cookies to measure our advertising. <a class="link" href="cookies.html">Cookie Policy</a></p>' +
       '<div class="cookie-manage" id="cookie-manage" hidden>' +
         '<div class="check"><input type="checkbox" id="cookie-essential" checked disabled><label for="cookie-essential"><b>Necessary</b>Remember your cookie choice. Always on.</label></div>' +
         '<div class="check"><input type="checkbox" id="cookie-analytics"><label for="cookie-analytics"><b>Analytics</b>Google Analytics 4, loaded through Google Tag Manager, to count visits and enquiries by source. Off unless you turn it on.</label></div>' +
+        '<div class="check"><input type="checkbox" id="cookie-marketing"><label for="cookie-marketing"><b>Marketing</b>LinkedIn Insight Tag and Google Ads conversion tag, to measure our advertising campaigns. Off unless you turn it on.</label></div>' +
       '</div>' +
       '<div class="btn-row">' +
         '<button type="button" class="btn btn-primary" data-consent="accept">Accept all</button>' +
@@ -336,10 +378,10 @@
       var b = e.target.closest('[data-consent]');
       if (!b) return;
       var act = b.getAttribute('data-consent');
-      if (act === 'accept') { saveConsent(true); closeBanner(); }
-      else if (act === 'reject') { saveConsent(false); closeBanner(); }
+      if (act === 'accept') { saveConsent(true, true); closeBanner(); }
+      else if (act === 'reject') { saveConsent(false, false); closeBanner(); }
       else if (act === 'manage') { setManage(b.getAttribute('aria-expanded') !== 'true'); }
-      else if (act === 'save') { saveConsent(doc.getElementById('cookie-analytics').checked); closeBanner(); }
+      else if (act === 'save') { saveConsent(doc.getElementById('cookie-analytics').checked, doc.getElementById('cookie-marketing').checked); closeBanner(); }
     });
     banner.addEventListener('keydown', function (e) { if (e.key === 'Escape' && consent) closeBanner(); });
   }
@@ -351,6 +393,7 @@
     mb.setAttribute('aria-expanded', open ? 'true' : 'false');
     banner.querySelector('[data-consent="save"]').hidden = !open;
     doc.getElementById('cookie-analytics').checked = analyticsAllowed();
+    doc.getElementById('cookie-marketing').checked = marketingAllowed();
   }
   function openBanner(manage) {
     if (!banner) buildBanner();
@@ -383,6 +426,10 @@
     delegation_interest: 'delegation_interest',
     event_interest: 'event_interest',
     general: 'general_enquiry',
+    sessions_events: 'general_enquiry',
+    sponsorship: 'general_enquiry',
+    business_plan: 'business_plan_submit',
+    business_plan_partner: 'business_plan_submit',
     report_download: 'report_download'
     /* newsletter: brief §11 lists no event for it, so none is sent */
   };
@@ -570,7 +617,7 @@
     s.textContent = msg;
   }
   function trackForm(form, data) {
-    var type = form.getAttribute('data-form');
+    var type = data.form_type || form.getAttribute('data-form');
     var name = FORM_EVENTS[type];
     if (!name) return;
     var page = location.pathname;
@@ -581,7 +628,8 @@
       case 'sponsor_pack_request': p = { interest: data.interest, budget_band: data.budget_band }; break;
       case 'delegation_interest': p = { sector: data.sector, interest: data.interest }; break;
       case 'event_interest': p = { organisation_type: data.organisation_type }; break;
-      case 'general_enquiry': p = { page: page }; break;
+      case 'general_enquiry': p = { page: page, form_type: type }; break;
+      case 'business_plan_submit': p = { page: page, form_type: type, service: data.service, sector: data.sector, plan_purpose: data.plan_purpose, partner_code: data.partner_code, utm_source: data.utm_source, utm_medium: data.utm_medium, utm_campaign: data.utm_campaign }; trackConversion(); break;
       case 'report_download': p = { report_name: form.getAttribute('data-report') || data.report_name || '' }; break;
       default: p = { page: page };
     }
@@ -589,8 +637,60 @@
     track(name, p);
   }
 
+  /* the main enquiry form: the enquiry type picks which fields show (Mark, 7 Dec 2026). Hidden fields are disabled,
+     so they are neither checked nor sent. ?type=sponsorship (for example) preselects a type. */
+  function syncEnquiryType(form) {
+    var sel = form.querySelector('[data-enquiry-type]');
+    if (!sel) return;
+    var opt = sel.options[sel.selectedIndex];
+    var type = (opt && opt.getAttribute('data-form-type')) || 'general';
+    var bp = type === 'business_plan' || type === 'business_plan_partner';
+    Array.prototype.forEach.call(form.querySelectorAll('[data-when]'), function (block) {
+      var show = block.getAttribute('data-when') === (bp ? 'business_plan' : 'general');
+      block.hidden = !show;
+      Array.prototype.forEach.call(block.querySelectorAll('input, select, textarea'), function (el) { el.disabled = !show; });
+    });
+    var ft = form.querySelector('input[name="form_type"]');
+    if (ft) ft.value = type;
+  }
+  function visaStop(form) {
+    var yes = form.querySelector('input[name="visa_application"][value="yes"]');
+    var stop = form.querySelector('[data-visa-stop]');
+    if (!yes || !stop) return false;
+    var on = yes.checked && !yes.disabled;
+    stop.hidden = !on;
+    var btn = form.querySelector('[type="submit"]');
+    if (btn) btn.disabled = on;
+    return on;
+  }
+  function readPlanFile(form) {
+    var input = form.querySelector('input[type="file"][name="plan_file"]');
+    var f = input && !input.disabled && input.files && input.files[0];
+    if (!f) return Promise.resolve(null);
+    if (f.size > 5 * 1024 * 1024) return Promise.reject(new Error('That file is over 5 MB. Please email it to build@nexuscreativehq.com instead.'));
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve({ name: f.name, type: f.type, content: String(r.result).replace(/^data:[^,]*,/, '') }); };
+      r.onerror = function () { reject(new Error('That file could not be read. Please try again or email it to build@nexuscreativehq.com.')); };
+      r.readAsDataURL(f);
+    });
+  }
+  var typeParam = (location.search.match(/[?&]type=([a-z_]+)/) || [])[1];
+  /* partner links carry ?partner=CODE (or ?code=CODE): the code is kept in the form's partner code field */
+  var partnerParam = decodeURIComponent((location.search.match(/[?&](?:partner|code)=([^&#]+)/) || [])[1] || '').slice(0, 40);
+
   doc.querySelectorAll('form[data-form]').forEach(function (form) {
     form.noValidate = true;
+    var typeSel = form.querySelector('[data-enquiry-type]');
+    if (typeSel) {
+      if (typeParam) Array.prototype.forEach.call(typeSel.options, function (o) { if (o.getAttribute('data-form-type') === typeParam) typeSel.value = o.value; });
+      typeSel.addEventListener('change', function () { syncEnquiryType(form); visaStop(form); });
+      syncEnquiryType(form);
+    }
+    var pc = form.querySelector('input[name="partner_code"]');
+    if (pc && partnerParam && !pc.value) pc.value = partnerParam;
+    form.addEventListener('change', function (e) { if (e.target.name === 'visa_application') visaStop(form); });
+    visaStop(form);
     ensureHidden(form);
     form.addEventListener('focusin', function () { fillSource(form); }, { once: true });
     /* once a field has shown an error, re-check it as the visitor fixes it */
@@ -609,17 +709,23 @@
       var hp = form.querySelector('[data-hp] input, .hp input');
       if (hp && hp.value) { showDone(form, 'draft'); return; } /* a bot: pretend success, send nothing */
       if (!validate(form)) return;
+      if (visaStop(form)) return;
       fillSource(form);
       var data = collect(form);
+      delete data.plan_file;
       var endpoint = form.getAttribute('data-endpoint') || ENQUIRY_ENDPOINT;
       if (!endpoint) { trackForm(form, data); showDone(form, 'draft'); return; }
       var btn = form.querySelector('[type="submit"]');
       if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
-      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), credentials: 'same-origin' })
+      readPlanFile(form)
+        .then(function (file) {
+          if (file) data.plan_file = file;
+          return fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), credentials: 'same-origin' });
+        })
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); trackForm(form, data); showDone(form, 'sent'); })
-        .catch(function () {
+        .catch(function (err) {
           if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
-          showStatus(form, 'Sorry, your request could not be sent. Please try again in a moment.');
+          showStatus(form, err && /file/i.test(err.message) ? err.message : 'Sorry, your request could not be sent. Please try again in a moment.');
         });
     });
   });

@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* live domain: hide the yellow placeholders before the page paints (?placeholders=on shows them) */if(/(^|\.)nexuscreativehq\.com$/.test(location.hostname)&&!/[?&]placeholders=on/.test(location.search))document.documentElement.classList.add('hide-placeholders')</script>
+<meta name="site-root" content="/nexus-website-draft/">
+<script>
+/* Served below the site root (/about/endorsing-role, /results/{slug}, a 404 at any depth): resolve this page's
+   relative links from the site root, and keep in-page links on this page. Does nothing at the root or in a file preview. */
+(function () {
+  if (!/^https?:$/.test(location.protocol)) return;
+  var m = document.querySelector('meta[name="site-root"]'), root = (m && m.content) || '/', p = location.pathname;
+  if (p.indexOf(root) !== 0 || p.slice(root.length).indexOf('/') < 0) return;
+  var b = document.createElement('base'); b.href = root; document.head.appendChild(b);
+  document.addEventListener('DOMContentLoaded', function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'), function (a) { a.setAttribute('href', p + a.getAttribute('href')); });
+  });
+})();
+</script>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<title>FlexiFone Case Study | NEXUS</title>
+<meta name="description" content="How NEXUS supported FlexiFone, a multi-network mobile and IoT connectivity company, from a university idea to a market-ready product with 7,000+ users.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NEXUS">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="FlexiFone Case Study | NEXUS">
+<meta property="og:description" content="How NEXUS supported FlexiFone, a multi-network mobile and IoT connectivity company, from a university idea to a market-ready product with 7,000+ users.">
+<meta property="og:image" content="https://nexuscreativehq.com/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NEXUS. Land, grow and scale technology businesses in the UK.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FlexiFone Case Study | NEXUS">
+<meta name="twitter:description" content="How NEXUS supported FlexiFone, a multi-network mobile and IoT connectivity company, from a university idea to a market-ready product with 7,000+ users.">
+<meta name="twitter:image" content="https://nexuscreativehq.com/assets/img/og-default.jpg">
+<meta name="twitter:image:alt" content="NEXUS. Land, grow and scale technology businesses in the UK.">
+<link rel="preload" href="assets/fonts/NeutralFace-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/GeneralSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://nexuscreativehq.com/#organization",
+      "sameAs": [
+        "https://www.linkedin.com/company/nexuscreativehq/",
+        "https://www.instagram.com/nexuscreativehq/",
+        "https://x.com/NEXUSCREATIVEHQ",
+        "https://www.facebook.com/NEXUSCREATIVEHQ/"
+      ],
+      "name": "NEXUS",
+      "legalName": "NEXUS Creative HQ Ltd",
+      "url": "https://nexuscreativehq.com/",
+      "logo": "https://nexuscreativehq.com/assets/img/nexus-logo-white-1600.png",
+      "description": "NEXUS helps technology businesses land, grow and scale in the UK, with China as its flagship corridor.",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "UK Companies House company number",
+        "value": "12667243"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "url": "https://nexuscreativehq.com/contact",
+        "areaServed": [
+          "GB",
+          "CN",
+          "HK"
+        ],
+        "availableLanguage": "en"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://nexuscreativehq.com/results/flexifone#article",
+      "headline": "From a university idea to a market-ready product with 7,000+ users",
+      "description": "How NEXUS supported FlexiFone, a multi-network mobile and IoT connectivity company, from a university idea to a market-ready product with 7,000+ users.",
+      "about": {
+        "@type": "Organization",
+        "name": "FlexiFone",
+        "url": "https://www.flexifone.co.uk"
+      },
+      "author": {
+        "@id": "https://nexuscreativehq.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://nexuscreativehq.com/#organization"
+      },
+      "mainEntityOfPage": "https://nexuscreativehq.com/results/flexifone",
+      "image": "https://nexuscreativehq.com/assets/img/og-default.jpg",
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nexuscreativehq.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Results",
+          "item": "https://nexuscreativehq.com/results"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "FlexiFone",
+          "item": "https://nexuscreativehq.com/results/flexifone"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-case-study="flexifone" data-sector="Telecoms tech">
+<div style="background:#D1D1D1;color:#000;font:500 15px/1.4 'General Sans',Arial,sans-serif;text-align:center;padding:8px 20px">Design draft for client review. Not the official NEXUS website.</div>
+<a class="skip" href="#main">Skip to main content</a>
+
+
+<header class="hdr on-black">
+  <div class="wrap hdr-bar">
+    <a class="brand" href="index.html"><img src="assets/img/nexus-logo-white-300.png" width="300" height="69" alt="NEXUS"></a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="institutions.html">Institutions</a></li>
+        <li><a href="international-companies.html">International companies</a></li>
+        <li><a href="uk-scale-ups.html">UK scale-ups</a></li>
+        <li><a href="asia-corridor.html">Asia corridor</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="hdr-r">
+      <a class="link hdr-partner" href="partner-with-nexus.html">Partner with NEXUS</a>
+      <a class="btn btn-primary" href="contact.html">Talk to us</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div>
+  <nav id="menu" class="menu" aria-label="Menu">
+    <div class="wrap">
+      <ul>
+        <li><a href="institutions.html">Institutions</a></li>
+        <li><a href="international-companies.html">International companies</a></li>
+        <li><a href="uk-scale-ups.html">UK scale-ups</a></li>
+        <li><a href="asia-corridor.html">Asia corridor</a></li>
+        <li><a href="insights.html">Insights</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="menu-partner"><a href="partner-with-nexus.html">Partner with NEXUS</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<!-- Hero: breadcrumb, headline, sector and website -->
+<section class="hero on-black" aria-labelledby="hero-title">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="results.html">Results</a></li><li>FlexiFone</li></ol></nav>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-eyebrow"><b>FlexiFone</b> <span aria-hidden="true">·</span> Case study</p>
+        <h1 id="hero-title" class="t-display h1-fit" style="--h1-chars:66">From a university idea to a market-ready product with 7,000+ users</h1>
+        <dl class="case-meta">
+          <div><dt>Company</dt><dd>FlexiFone</dd></div>
+          <div><dt>Sector</dt><dd>Telecoms tech. Multi-network mobile and IoT connectivity</dd></div>
+          <div><dt>Website</dt><dd><a class="link" href="https://www.flexifone.co.uk" rel="noopener" target="_blank">flexifone.co.uk</a></dd></div>
+          <div><dt>Founder</dt><dd>Sarthak Sethi</dd></div>
+        </dl>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="uk-scale-ups.html#start">Request a growth diagnostic</a>
+          <a class="btn btn-secondary" href="results.html">All case studies</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="case-panel" role="img" aria-label="FlexiFone"><img class="case-x" src="assets/brand/GreenX.png" width="1080" height="1080" alt="" loading="lazy"><span class="case-name">FlexiFone</span><span class="case-note"><span class="todo" data-placeholder>[Founder or product photo to be supplied]</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About the company, the challenge, how NEXUS helped, the outcome -->
+<section class="section on-white" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="about-title" class="t-h2">About the company</h2>
+      <div><p class="lede">FlexiFone offers a multi-network mobile service. Its SIM switches automatically between all four UK networks to find better coverage the moment a signal drops. It also offers inclusive roaming in more than 75 countries, soon expanding to more than 180, and a multi-network IoT SIM for businesses deploying in remote locations.</p></div>
+    </div>
+    <div class="cols-3 story">
+      <div class="card card--plain">
+        <h3 class="t-h3">The challenge</h3>
+        <p>Taking the product from prototype to a launch with real customers while bootstrapping on limited capital. That meant finding funding, protecting the IP and getting expert support through the Innovate UK grant process.</p>
+      </div>
+      <div class="card card--plain">
+        <h3 class="t-h3">How NEXUS helped</h3>
+        <p>Hands-on support from the start for a founder new to the UK. We guided him through his first Innovate UK grant application, kept him up to date on grant and funding opportunities (including Innovate UK's Global Business Innovation Programme in Future Telecoms, which FlexiFone was selected for), and introduced him to specialists in IP protection and R&amp;D tax credits. One-to-one time, our founder dinners and webinars helped him stay focused on building and scaling the product.</p>
+      </div>
+      <div class="card card--plain">
+        <h3 class="t-h3">The outcome</h3>
+        <p>FlexiFone has launched and grown from zero to more than 7,000 users in under three years, won Innovate UK funding, protected its IP, and is preparing to enter the US market.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Impact at a glance and the founder quote -->
+<section class="section on-black" aria-labelledby="impact-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--stack">
+      <h2 id="impact-title" class="t-h2">Impact at a glance</h2>
+    </div>
+    <ul class="impact">
+      <li>0 to 7,000+ users in under three years</li>
+      <li>Innovate UK grant: 2024 Net Zero Living Digital competition</li>
+      <li>US launch ahead, with roaming agreements secured with AT&amp;T, T-Mobile and Verizon</li>
+    </ul>
+    <figure class="quote case-voice mt-group">
+      <blockquote class="statement"><p>“The idea of FlexiFone originated whilst I was at university; NEXUS supported me on the journey to take it from a prototype to a market-ready product with 7,000+ users!”</p></blockquote>
+      <figcaption><b>Sarthak Sethi</b>Founder, FlexiFone</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- The matching audience page -->
+<section class="section on-grey route-next" aria-labelledby="next-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="next-title" class="t-h2">Scaling in the UK?</h2>
+      <div>
+        <p class="lede">A focused growth diagnostic, then partner-delivered projects in go-to-market, investment readiness, AI adoption and tax. One contact throughout.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="uk-scale-ups.html#start">Request a growth diagnostic</a>
+        </div>
+        <a class="link-arrow" href="uk-scale-ups.html"><span>See growth support for UK scale-ups</span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- More case studies -->
+<section class="section on-white" aria-labelledby="more-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="more-title" class="t-h2">More case studies</h2>
+      <div>
+        <p class="lede">Founders who built in the UK with NEXUS.</p>
+        <a class="link-arrow" href="results.html"><span>All case studies</span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="cols-2">
+      <article class="case">
+        <p class="tag">UK scale-ups</p>
+        <h3 class="t-h3">Sentian Aerospace</h3>
+        <p class="case-sector">Aerospace and deep tech</p>
+        <p class="case-headline">From a garage to an international acquisition</p>
+        <p class="case-outcome">IP acquired by Volatus Aerospace</p>
+        <a class="link-arrow" href="results-sentian-aerospace.html"><span>Read the case study<span class="sr-only">: Sentian Aerospace</span></span><span class="arrow" aria-hidden="true">→</span></a>
+      </article>
+      <article class="case">
+        <p class="tag">UK scale-ups</p>
+        <h3 class="t-h3">GI Healthcare</h3>
+        <p class="case-sector">Deep tech and robotics</p>
+        <p class="case-headline">From an early prototype to customer-backed pilots</p>
+        <p class="case-outcome">From no customers to a customer-funded proof of concept and a follow-on programme.</p>
+        <a class="link-arrow" href="results-gi-healthcare.html"><span>Read the case study<span class="sr-only">: GI Healthcare</span></span><span class="arrow" aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot on-black">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand foot-lockup" href="index.html"><img src="assets/brand/nexus-we-build-white.png" width="1012" height="344" loading="lazy" alt="NEXUS. We build businesses."></a>
+        <p>Helping technology businesses land, grow and scale in the UK, with China as our flagship corridor.</p>
+        <a class="btn btn-primary" href="contact.html">Talk to us</a>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div>
+          <h2 class="foot-h">Who we help</h2>
+          <ul>
+            <li><a href="institutions.html">Institutions</a></li>
+            <li><a href="international-companies.html">International companies</a></li>
+            <li><a href="uk-scale-ups.html">UK scale-ups</a></li>
+            <li><a href="business-plan-review.html">Business plan reviews and writing</a></li>
+            <li><a href="business-plan-partners.html">For accountants and advisers</a></li>
+            <li><a href="partner-with-nexus.html">Partner with NEXUS</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="asia-corridor.html">Asia corridor</a></li>
+            <li><a href="results.html">Results</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="about.html">About and team</a></li>
+            <li><a href="endorsing-role.html">Endorsing role</a></li>
+            <li><a href="insights.html">Insights</a></li>
+            <li><a href="https://nexusstartupdiaries.com" rel="noopener" target="_blank">NEXUS Startup Diaries</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Contact</h2>
+          <ul>
+            <li><a href="contact.html">Talk to us</a></li>
+            <li><a href="mailto:build@nexuscreativehq.com">build@nexuscreativehq.com</a></li>
+            <li class="foot-social"><a href="https://www.linkedin.com/company/nexuscreativehq/" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://www.instagram.com/nexuscreativehq/" target="_blank" rel="noopener">Instagram</a>, <a href="https://x.com/NEXUSCREATIVEHQ" target="_blank" rel="noopener">X</a>, <a href="https://www.facebook.com/NEXUSCREATIVEHQ/" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>© 2026 NEXUS. NEXUS is the trading name of NEXUS Creative HQ Ltd, registered in England and Wales, company number 12667243, registered office Progress House, 404 Brighton Road, South Croydon, CR2 6AN.</p>
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+        <li><button class="btn-link" type="button" data-cookie-settings>Cookie settings</button></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

@@ -7,19 +7,19 @@
 <script>/* live domain: hide the yellow placeholders before the page paints (?placeholders=on shows them) */if(/(^|\.)nexuscreativehq\.com$/.test(location.hostname)&&!/[?&]placeholders=on/.test(location.search))document.documentElement.classList.add('hide-placeholders')</script>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<title>Contact NEXUS Creative HQ, London</title>
+<title>Contact NEXUS, London</title>
 <meta name="description" content="Talk to NEXUS about UK market entry, UK representation for institutions, scale-up support or sponsorship.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NEXUS">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Contact NEXUS Creative HQ, London">
+<meta property="og:title" content="Contact NEXUS, London">
 <meta property="og:description" content="Talk to NEXUS about UK market entry, UK representation for institutions, scale-up support or sponsorship.">
 <meta property="og:image" content="https://nexuscreativehq.com/assets/img/og-default.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="NEXUS. Land, grow and scale technology businesses in the UK.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Contact NEXUS Creative HQ, London">
+<meta name="twitter:title" content="Contact NEXUS, London">
 <meta name="twitter:description" content="Talk to NEXUS about UK market entry, UK representation for institutions, scale-up support or sponsorship.">
 <meta name="twitter:image" content="https://nexuscreativehq.com/assets/img/og-default.jpg">
 <meta name="twitter:image:alt" content="NEXUS. Land, grow and scale technology businesses in the UK.">
@@ -34,7 +34,7 @@
       "@type": "ContactPage",
       "@id": "https://nexuscreativehq.com/contact#webpage",
       "url": "https://nexuscreativehq.com/contact",
-      "name": "Contact NEXUS Creative HQ, London",
+      "name": "Contact NEXUS, London",
       "isPartOf": {
         "@id": "https://nexuscreativehq.com/#website"
       },
@@ -102,12 +102,6 @@
 <div style="background:#D1D1D1;color:#000;font:500 15px/1.4 'General Sans',Arial,sans-serif;text-align:center;padding:8px 20px">Design draft for client review. Not the official NEXUS website.</div>
 <a class="skip" href="#main">Skip to main content</a>
 
-<div class="ann" data-announcement role="region" aria-label="Announcement">
-  <div class="wrap">
-    <p>Global Innovator Awards, 16 November 2026.</p>
-    <a class="link" href="https://globalinnovatorawards.com/tickets?utm_source=nexus&amp;utm_medium=website&amp;utm_campaign=gia2026&amp;utm_content=announcement-bar">Get tickets</a>
-  </div>
-</div>
 
 <header class="hdr on-black">
   <div class="wrap hdr-bar">
@@ -153,7 +147,7 @@
     <nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Contact</li></ol></nav>
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="hero-eyebrow">Contact NEXUS Creative HQ</p>
+        <p class="hero-eyebrow">Contact NEXUS</p>
         <h1 id="hero-title" class="t-display">Talk to our team.</h1>
         <p class="lede"><b>Tell us where you want to grow.</b></p>
         <p class="muted">Choose the route that fits and it goes straight to the right person on our team. For anything else, send a general enquiry.</p>
@@ -223,8 +217,18 @@
     <form class="form-grid" data-form="general" aria-labelledby="enquiry-title">
       <p class="form-note">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
       <div class="form-grid form-grid--2">
+        <div class="field field--full"><label for="g-enquiry">Enquiry type</label>
+          <select id="g-enquiry" name="enquiry_type" data-enquiry-type>
+            <option data-form-type="general">General enquiry</option>
+            <option data-form-type="business_plan">Business plan review or writing</option>
+            <option data-form-type="business_plan_partner">Partnering on business plans (accountants and advisers)</option>
+            <option data-form-type="sessions_events">NEXUS Sessions and events</option>
+            <option data-form-type="sponsorship">Sponsorship and partnerships</option>
+          </select>
+        </div>
         <div class="field"><label for="g-name">Name <span class="req" aria-hidden="true">*</span></label><input id="g-name" name="name" type="text" autocomplete="name" required></div>
         <div class="field"><label for="g-email">Work email <span class="req" aria-hidden="true">*</span></label><input id="g-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="form-grid form-grid--2 field--full" data-when="general">
         <div class="field"><label for="g-org">Organisation</label><input id="g-org" name="organisation" type="text" autocomplete="organization"></div>
         <div class="field"><label for="g-type">Organisation type</label>
           <select id="g-type" name="organisation_type">
@@ -237,6 +241,31 @@
           </select>
         </div>
         <div class="field field--full"><label for="g-message">Message <span class="req" aria-hidden="true">*</span></label><textarea id="g-message" name="message" rows="6" maxlength="3000" required></textarea></div>
+        </div>
+        <div class="form-grid form-grid--2 field--full" data-when="business_plan" hidden>
+          <div class="field field--full"><label for="g-company">Company name</label><input id="g-company" name="company_name" type="text" autocomplete="organization"></div>
+          <div class="field"><label for="g-sector">Sector</label><select id="g-sector" name="sector"><option value="">Choose one</option><option>AI and digital technologies</option><option>Creative industries</option><option>Life sciences and health technology</option><option>Advanced manufacturing and robotics</option><option>Clean energy</option><option>Financial and professional services</option><option>Other</option></select></div>
+          <div class="field"><label for="g-stage">Stage</label><select id="g-stage" name="stage"><option value="">Choose one</option><option>Pre-revenue</option><option>Early revenue</option><option>Scaling</option></select></div>
+          <div class="field field--full"><label for="g-purpose">What the plan is for</label><select id="g-purpose" name="plan_purpose"><option value="">Choose one</option><option>SEIS or EIS raise</option><option>Angel or VC raise</option><option>Grant application</option><option>Bank or lender</option><option>Board or internal</option><option>Other</option></select></div>
+          <div class="field field--full"><label for="g-amount">Amount and timing <span class="field-opt">(optional)</span></label><input id="g-amount" name="amount_timing" type="text"></div>
+          <fieldset class="field field--full">
+            <legend>Do you already have a business plan?</legend>
+            <div class="choices">
+              <div class="check"><input id="g-plan-yes" name="has_plan" type="radio" value="yes"><label for="g-plan-yes">Yes</label></div>
+              <div class="check"><input id="g-plan-no" name="has_plan" type="radio" value="no"><label for="g-plan-no">No</label></div>
+            </div>
+          </fieldset>
+          <div class="field field--full"><label for="g-file">Your business plan <span class="field-opt">(optional)</span></label><input id="g-file" name="plan_file" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.odt,.rtf" aria-describedby="g-file-hint"><p class="field-hint" id="g-file-hint">PDF, Word or PowerPoint, up to 5 MB.</p></div>
+          <div class="field field--full"><label for="g-code">Partner code <span class="field-opt">(optional)</span></label><input id="g-code" name="partner_code" type="text" maxlength="40"></div>
+          <fieldset class="field field--full">
+            <legend>Is this plan for a visa or endorsement application? <span class="req" aria-hidden="true">*</span></legend>
+            <div class="choices">
+              <div class="check"><input id="g-visa-yes" name="visa_application" type="radio" value="yes" required><label for="g-visa-yes">Yes</label></div>
+              <div class="check"><input id="g-visa-no" name="visa_application" type="radio" value="no"><label for="g-visa-no">No</label></div>
+            </div>
+          </fieldset>
+          <p class="visa-stop field--full" data-visa-stop hidden role="alert">Thank you for your interest. We don&#x27;t review or write business plans for visa or endorsement applications, so we won&#x27;t be able to help with this one.</p>
+        </div>
       </div>
       <div class="check"><input id="g-consent" name="marketing_consent" type="checkbox" value="true"><label for="g-consent">Send me The NEXUS Briefing (monthly). We use your details to reply to this request; ticking this box also adds you to the Briefing. <a class="link" href="privacy.html">Privacy Policy</a></label></div>
       <div class="hp" data-hp aria-hidden="true"><label for="g-website">Leave this field empty</label><input id="g-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
@@ -250,24 +279,19 @@
 <!-- 4. Address, direct details and clocks -->
 <section id="find-us" class="section on-white" aria-labelledby="find-title">
   <div class="wrap">
-    <div class="split">
-      <div class="split-copy">
-        <h2 id="find-title" class="t-h2">Find us</h2>
-        <p class="lede"><span class="todo" data-placeholder>[Address to be confirmed]</span></p>
-      </div>
-      <div class="split-media"><div class="ph map-ph" data-placeholder>[Map, once the address is confirmed]</div></div>
+    <div class="sec-head">
+      <h2 id="find-title" class="t-h2">Find us</h2>
     </div>
-    <div class="cols-3 mt-group">
+    <div class="cols-3">
       <article class="card">
-        <h3 class="t-h4">Email and phone</h3>
+        <h3 class="t-h4">Email</h3>
         <p>Email: <a href="mailto:build@nexuscreativehq.com">build@nexuscreativehq.com</a></p>
-        <p>Phone: <span class="todo" data-placeholder>[to confirm]</span></p>
         <p>We reply within two working days.</p>
+        <a class="link-arrow" href="#enquiry"><span>Send an enquiry</span><span class="arrow" aria-hidden="true">→</span></a>
       </article>
       <article class="card">
         <h3 class="t-h4">WeChat</h3>
-        <div class="ph qr-ph" data-placeholder>[WeChat QR code: account to confirm]</div>
-        <p>WeChat ID: <span class="todo" data-placeholder>[account to confirm]</span></p>
+        <div class="ph qr-ph" data-placeholder>[WeChat QR code to be supplied]</div>
       </article>
       <article class="card">
         <h3 class="t-h4">London and Shanghai, now</h3>
@@ -298,6 +322,8 @@
             <li><a href="institutions.html">Institutions</a></li>
             <li><a href="international-companies.html">International companies</a></li>
             <li><a href="uk-scale-ups.html">UK scale-ups</a></li>
+            <li><a href="business-plan-review.html">Business plan reviews and writing</a></li>
+            <li><a href="business-plan-partners.html">For accountants and advisers</a></li>
             <li><a href="partner-with-nexus.html">Partner with NEXUS</a></li>
           </ul>
         </div>
@@ -310,7 +336,7 @@
             <li><a href="about.html">About and team</a></li>
             <li><a href="endorsing-role.html">Endorsing role</a></li>
             <li><a href="insights.html">Insights</a></li>
-            <li><a href="https://nexusstartupdiaries.com">NEXUS Startup Diaries</a></li>
+            <li><a href="https://nexusstartupdiaries.com" rel="noopener" target="_blank">NEXUS Startup Diaries</a></li>
           </ul>
         </div>
         <div>
@@ -324,7 +350,7 @@
       </nav>
     </div>
     <div class="legal">
-      <p>© 2026 NEXUS Creative HQ Ltd · Company number 12667243 · Registered office: Progress House, 404 Brighton Road, South Croydon, CR2 6AN · Registered in England and Wales</p>
+      <p>© 2026 NEXUS. NEXUS is the trading name of NEXUS Creative HQ Ltd, registered in England and Wales, company number 12667243, registered office Progress House, 404 Brighton Road, South Croydon, CR2 6AN.</p>
       <ul>
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="cookies.html">Cookies</a></li>

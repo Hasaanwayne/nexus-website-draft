@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* live domain: hide the yellow placeholders before the page paints (?placeholders=on shows them) */if(/(^|\.)nexuscreativehq\.com$/.test(location.hostname)&&!/[?&]placeholders=on/.test(location.search))document.documentElement.classList.add('hide-placeholders')</script>
+<meta name="site-root" content="/nexus-website-draft/">
+<script>
+/* Served below the site root (/about/endorsing-role, /results/{slug}, a 404 at any depth): resolve this page's
+   relative links from the site root, and keep in-page links on this page. Does nothing at the root or in a file preview. */
+(function () {
+  if (!/^https?:$/.test(location.protocol)) return;
+  var m = document.querySelector('meta[name="site-root"]'), root = (m && m.content) || '/', p = location.pathname;
+  if (p.indexOf(root) !== 0 || p.slice(root.length).indexOf('/') < 0) return;
+  var b = document.createElement('base'); b.href = root; document.head.appendChild(b);
+  document.addEventListener('DOMContentLoaded', function () {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'), function (a) { a.setAttribute('href', p + a.getAttribute('href')); });
+  });
+})();
+</script>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<title>IP as an Asset | NEXUS Insights</title>
+<meta name="description" content="In the creative industries, intellectual property is often the real business asset hiding in plain sight.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NEXUS">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="IP as an Asset | NEXUS Insights">
+<meta property="og:description" content="In the creative industries, intellectual property is often the real business asset hiding in plain sight.">
+<meta property="og:image" content="https://nexuscreativehq.com/assets/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NEXUS. Land, grow and scale technology businesses in the UK.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IP as an Asset | NEXUS Insights">
+<meta name="twitter:description" content="In the creative industries, intellectual property is often the real business asset hiding in plain sight.">
+<meta name="twitter:image" content="https://nexuscreativehq.com/assets/img/og-default.jpg">
+<meta name="twitter:image:alt" content="NEXUS. Land, grow and scale technology businesses in the UK.">
+<link rel="preload" href="assets/fonts/NeutralFace-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/GeneralSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://nexuscreativehq.com/#organization",
+      "sameAs": [
+        "https://www.linkedin.com/company/nexuscreativehq/",
+        "https://www.instagram.com/nexuscreativehq/",
+        "https://x.com/NEXUSCREATIVEHQ",
+        "https://www.facebook.com/NEXUSCREATIVEHQ/"
+      ],
+      "name": "NEXUS",
+      "legalName": "NEXUS Creative HQ Ltd",
+      "url": "https://nexuscreativehq.com/",
+      "logo": "https://nexuscreativehq.com/assets/img/nexus-logo-white-1600.png",
+      "description": "NEXUS helps technology businesses land, grow and scale in the UK, with China as its flagship corridor.",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "UK Companies House company number",
+        "value": "12667243"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "url": "https://nexuscreativehq.com/contact",
+        "areaServed": [
+          "GB",
+          "CN",
+          "HK"
+        ],
+        "availableLanguage": "en"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://nexuscreativehq.com/insights/ip-as-an-asset#article",
+      "headline": "IP as an Asset: How Creative Founders Can Make Their Work Investable",
+      "description": "In the creative industries, intellectual property is often the real business asset hiding in plain sight.",
+      "author": {
+        "@id": "https://nexuscreativehq.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://nexuscreativehq.com/#organization"
+      },
+      "mainEntityOfPage": "https://nexuscreativehq.com/insights/ip-as-an-asset",
+      "image": "https://nexuscreativehq.com/assets/img/og-default.jpg",
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nexuscreativehq.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Insights",
+          "item": "https://nexuscreativehq.com/insights"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "IP as an Asset",
+          "item": "https://nexuscreativehq.com/insights/ip-as-an-asset"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-insight="ip-as-an-asset">
+<div style="background:#D1D1D1;color:#000;font:500 15px/1.4 'General Sans',Arial,sans-serif;text-align:center;padding:8px 20px">Design draft for client review. Not the official NEXUS website.</div>
+<a class="skip" href="#main">Skip to main content</a>
+
+
+<header class="hdr on-black">
+  <div class="wrap hdr-bar">
+    <a class="brand" href="index.html"><img src="assets/img/nexus-logo-white-300.png" width="300" height="69" alt="NEXUS"></a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="institutions.html">Institutions</a></li>
+        <li><a href="international-companies.html">International companies</a></li>
+        <li><a href="uk-scale-ups.html">UK scale-ups</a></li>
+        <li><a href="asia-corridor.html">Asia corridor</a></li>
+        <li><a href="insights.html" aria-current="page">Insights</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <div class="hdr-r">
+      <a class="link hdr-partner" href="partner-with-nexus.html">Partner with NEXUS</a>
+      <a class="btn btn-primary" href="contact.html">Talk to us</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div>
+  <nav id="menu" class="menu" aria-label="Menu">
+    <div class="wrap">
+      <ul>
+        <li><a href="institutions.html">Institutions</a></li>
+        <li><a href="international-companies.html">International companies</a></li>
+        <li><a href="uk-scale-ups.html">UK scale-ups</a></li>
+        <li><a href="asia-corridor.html">Asia corridor</a></li>
+        <li><a href="insights.html" aria-current="page">Insights</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="about.html">About</a></li>
+        <li class="menu-partner"><a href="partner-with-nexus.html">Partner with NEXUS</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<!-- Article -->
+<section class="hero hero--inner on-black" aria-labelledby="hero-title">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="insights.html">Insights</a></li><li>IP as an Asset</li></ol></nav>
+    <div class="meta-row article-meta"><p class="tag">Funding and IP</p><p class="fmt">Article</p></div>
+    <h1 id="hero-title" class="t-display article-title">IP as an Asset<span class="sr-only">:</span> <span class="h1-sub">How Creative Founders Can Make Their Work Investable</span></h1>
+  </div>
+</section>
+
+<section class="section on-white" aria-label="Article">
+  <div class="wrap">
+    <article class="prose article-body">
+      <p>In the creative industries, intellectual property is often the real business asset hiding in plain sight. Many founders spend huge amounts of time refining the product, building the brand, attracting an audience, and proving demand, but they do not always package their <strong>intellectual property (IP)</strong> in a way that makes investors, partners, and buyers take it seriously. For <strong>creative founders</strong>, IP is not just a legal concept. It can be one of the strongest indicators of long-term business value. Whether you are building in fashion, media, music, design, film, content, software, gaming, or digital products, your ideas alone are not the asset. The asset is the part of your work that can be owned, protected, licensed, scaled, and monetised. If you want to build a business that looks more investable, more defensible, and more commercially attractive, you need to start treating your IP like infrastructure, not an afterthought.</p>
+      <h2>What is intellectual property for creative founders?</h2> 
+      <p><strong>Intellectual property</strong> refers to the intangible creations of your business that the law may protect. For creative founders, this can include:</p>
+      <ul> <li>Brand names</li> <li>Logos</li> <li>Original designs</li> <li>Visual assets</li> <li>Written content</li> <li>Product concepts</li> <li>Software code</li> <li>Creative frameworks</li> <li>Courses</li> <li>Audio and music</li> <li>Film formats</li> <li>Photography</li> <li>Packaging</li> <li>Proprietary methods or systems</li> </ul>
+      <p>The reason <strong>IP for creative businesses</strong> matters so much is simple: it can turn creative output into a business asset with commercial value. Investors rarely back "talent" alone. They back businesses that can create repeatable value. Strong IP signals that your company has something distinctive that cannot be easily copied, and that there may be clear routes to revenue beyond one-off client work or founder labour.</p>
+      <h2>Why IP matters to investors</h2>
+      <p>When investors assess an early-stage business, they are often looking for signs of durability, scalability, and competitive advantage. This is where <strong>intellectual property as an asset</strong> becomes powerful. IP can help answer some of the key questions investors ask:</p>
+      <h3>1. What does this business actually own?</h3>
+      <p>If your business value lives only in your personal skill, your business can look fragile. If it owns protected brand assets, original systems, licensable content, or proprietary products, that looks far stronger.</p>
+      <h3>2. Can competitors copy this easily?</h3>
+      <p>In creative sectors, imitation happens quickly. Investors want to know what makes your business harder to replicate. Protected or well-documented IP can strengthen your market position.</p>
+      <h3>3. Can this business scale beyond the founder?</h3>
+      <p>A founder-led creative business becomes more investable when its value sits inside assets that can be licensed, distributed, franchised, taught, or embedded into products.</p>
+      <h3>4. Are there multiple monetisation routes?</h3>
+      <p>Strong IP opens doors to <strong>licensing, partnerships, publishing, royalties, digital products, brand extensions, technology integration</strong>, and acquisition potential. That is why <strong>IP strategy for startups</strong> is not just about protection. It is about building a more investable company.</p>
+      <h2>The mistake many creative founders make</h2>
+      <p>A lot of creative founders assume their work is protected simply because they made it. In some cases, certain rights may arise automatically, but that does not mean your IP is commercially structured, clearly owned, or ready for due diligence. This is the gap. There is a big difference between:</p>
+      <ul> <li>creating valuable work</li> <li>and building an investable IP-backed business</li> </ul>
+      <p>For example, you may have:</p>
+      <ul> <li>a strong brand, but no trademark strategy</li> <li>original content, but no clear licensing model</li> <li>brilliant design systems, but poor contracts</li> <li>collaborative work, but unclear ownership</li> <li>digital assets, but no documentation</li> <li>a product audience, but no protected brand moat</li> </ul>
+      <p>This is where promising creative businesses lose leverage.</p>
+      <h2>What makes IP investable?</h2>
+      <p>To make <strong>creative work investable</strong>, your IP needs to look commercially useful, legally clean, and operationally organised. Here are the qualities that make IP more attractive.</p>
+      <h2>1. Clear ownership</h2>
+      <p>This is foundational. If ownership is messy, the asset is weaker. Investors and potential partners need to know:</p>
+      <ul> <li>who created the IP</li> <li>whether the company owns it</li> <li>whether freelancers or collaborators assigned rights properly</li> <li>whether any previous employer, agency, or third party could make a claim</li> </ul>
+      <p>If you use contractors, designers, developers, photographers, videographers, producers, or writers, your agreements matter. Without proper terms, the business may not fully own the work it depends on.</p>
+      <h2>2. Strong documentation</h2>
+      <p>An asset is easier to trust when it is organised. That means having:</p>
+      <ul> <li>signed contracts</li> <li>dated files</li> <li>brand guidelines</li> <li>design records</li> <li>version histories</li> <li>licensing terms</li> <li>copyright notices where relevant</li> <li>trademark records</li> <li>a clear asset register</li> </ul>
+      <p>This kind of documentation helps position your <strong>intellectual property portfolio</strong> as a serious commercial asset rather than a loose collection of creative outputs.</p>
+      <h2>3. Commercial relevance</h2>
+      <p>Not all IP holds equal weight. The most investable IP is tied to business performance. Ask:</p>
+      <ul> <li>Does this IP drive sales?</li> <li>Does it improve margins?</li> <li>Does it create customer loyalty?</li> <li>Does it support recurring revenue?</li> <li>Does it make the business harder to replace?</li> </ul>
+      <p>A beautiful idea is not automatically an investable one. Investors are looking for IP that connects to revenue, traction, audience growth, retention, or strategic advantage.</p>
+      <h2>4. Scalability</h2>
+      <p>Some creative businesses stay too close to service delivery. That can limit investor interest. Your IP becomes more investable when it can be used in ways that scale, such as:</p>
+      <ul> <li>licensing a format</li> <li>selling digital products</li> <li>building subscription content</li> <li>franchising a method</li> <li>turning expertise into software</li> <li>commercialising a design system</li> <li>creating repeatable branded experiences</li> <li>extending a brand into new categories</li> </ul>
+      <p>This is where <strong>IP commercialisation</strong> becomes important. It is not just about protection. It is about how the asset can travel.</p>
+      <h2>Types of IP creative founders should think about</h2>
+      <p>Different businesses will have different IP priorities, but these are some of the most relevant areas.</p>
+      <h2>Trademarks</h2>
+      <p>A <strong>trademark</strong> protects brand identifiers such as your business name, logo, slogan, or product line names. For creative founders, trademarks matter because brand equity often becomes one of the most valuable parts of the business. If your audience trusts your name, that name has value. Trademark thinking is especially important if you want to:</p>
+      <ul> <li>build a recognisable brand</li> <li>expand into new markets</li> <li>launch products under a distinct name</li> <li>license your brand</li> <li>avoid costly rebrands later</li> </ul> 
+      <h2>Copyright</h2> 
+      <p><strong>Copyright</strong> often applies to original creative works such as written content, photography, artwork, film, music, graphics, website copy, courses, and sometimes code. For founders in media, content, design, and education-led businesses, copyright can be central to value creation. But copyright is only as commercially useful as your ability to prove ownership, control usage, and define how others can access it.</p>
+      <h2>Design rights</h2>
+      <p>If your business creates distinctive visual products, packaging, patterns, interfaces, or physical product aesthetics, <strong>design rights</strong> may be relevant. This is especially important in:</p>
+      <ul> <li>fashion</li> <li>product design</li> <li>interiors</li> <li>consumer goods</li> <li>digital interface design</li> <li>creative technology products</li> </ul> 
+      <h2>Trade secrets and proprietary know-how</h2>
+      <p>Not all IP needs to be registered. Some of your most valuable assets may be internal systems, workflows, formulas, production methods, data structures, or strategic processes that give you an edge. These can become valuable when they are:</p>
+      <ul> <li>documented</li> <li>restricted appropriately</li> <li>used consistently</li> <li>embedded into delivery or product performance</li> </ul>
+      <p>For many founders, this is where the hidden value sits.</p>
+      <h2>How creative founders can turn IP into an asset</h2>
+      <p>Owning IP is one thing. Turning it into something investable is another. Here are practical ways to strengthen it.</p>
+      <h2>Audit what your business actually owns</h2>
+      <p>Start with an <strong>IP audit for your startup</strong>. List out:</p>
+      <ul> <li>brand assets</li> <li>content assets</li> <li>product assets</li> <li>frameworks and systems</li> <li>website and digital assets</li> <li>course or programme materials</li> <li>software and code</li> <li>design libraries</li> <li>audience-owned formats or original concepts</li> </ul>
+      <p>Then ask:</p>
+      <ul> <li>Which of these create value?</li> <li>Which are core to the business?</li> <li>Which are protected?</li> <li>Which are vulnerable?</li> <li>Which could be licensed, sold, or expanded?</li> </ul>
+      <p>Many founders discover they have more IP than they realised, but it has never been properly structured.</p>
+      <h2>Tighten contracts and ownership terms</h2>
+      <p>If you have ever hired freelancers or collaborators, check whether the company has proper rights over the work produced. This is one of the most important steps in <strong>protecting intellectual property in a startup</strong>. Weak paperwork can become a serious red flag later. Pay particular attention to:</p>
+      <ul> <li>contractor agreements</li> <li>founder agreements</li> <li>agency relationships</li> <li>licensing terms</li> <li>partnership contracts</li> <li>contributor terms</li> </ul> 
+      <h2>Build an IP register</h2>
+      <p>An <strong>IP register</strong> is a practical tool that lists your key assets, ownership status, protection type, creation date, and commercial relevance. This can help with:</p>
+      <ul> <li>internal clarity</li> <li>investor conversations</li> <li>legal review</li> <li>future fundraising</li> <li>acquisition readiness</li> </ul>
+      <p>It also signals maturity. Even a simple internal record is better than relying on memory and scattered folders.</p>
+      <h2>Connect IP to revenue</h2>
+      <p>If you want investors to care, show how the IP affects the business model. For example:</p>
+      <ul> <li>your brand drives premium pricing</li> <li>your content library supports subscriptions</li> <li>your design system reduces delivery time</li> <li>your proprietary framework underpins client transformation</li> <li>your original format can be licensed to partners</li> <li>your software feature improves retention</li> <li>your creative methodology can be trained or certified</li> </ul>
+      <p>This is how <strong>intellectual property valuation for startups</strong> begins in practical terms. The value sits in what the asset enables commercially.</p>
+      <h2>Think beyond protection and into monetisation</h2>
+      <p>A lot of founders stop at "how do I protect this?" but a stronger question is: "how do I monetise this?" Possible routes include:</p>
+      <ul> <li>licensing</li> <li>royalties</li> <li>white-labelling</li> <li>partnerships</li> <li>paid access</li> <li>digital products</li> <li>certification</li> <li>franchise-style models</li> <li>brand collaborations</li> <li>publishing and distribution deals</li> </ul>
+      <p>When you can explain not only what your business owns, but also how that ownership creates future revenue, your business starts to look more investable.</p>
+      <h2>Examples of investable IP in creative businesses</h2>
+      <p>To make this more practical, here are a few examples of what <strong>investable intellectual property</strong> can look like in the creative sector.</p>
+      <h3>A design founder</h3>
+      <p>A founder starts with client work but develops a proprietary brand strategy framework, a repeatable process, templates, digital workshops, and a strong educational content platform. Over time, the IP becomes a licensable methodology and digital product ecosystem.</p>
+      <h3>A fashion founder</h3>
+      <p>A founder creates distinctive design language, signature product lines, a recognisable brand identity, and protected packaging elements. The business becomes more valuable because customers are buying into branded identity, not just garments.</p>
+      <h3>A media founder</h3>
+      <p>A founder builds original editorial formats, a strong brand, a content archive, and audience trust in a niche category. The IP opens doors for sponsorship, licensing, paid membership, publishing, and format expansion.</p>
+      <h3>A creative tech founder</h3>
+      <p>A founder combines creative insight with software tooling, original workflows, user data, and branded community-led education. The value is not just in the app, but in the ecosystem of owned assets around it.</p>
+      <h2>Common mistakes to avoid</h2>
+      <p>When building <strong>IP assets for investors</strong>, these are some of the most common issues:</p>
+      <h3>Treating IP as purely legal</h3>
+      <p>Legal protection matters, but investors are also looking at strategic and commercial value.</p>
+      <h3>Leaving ownership unclear</h3>
+      <p>If collaborators, co-founders, or contractors created core assets without proper agreements, problems can surface later.</p>
+      <h3>Failing to register important brand assets</h3>
+      <p>You do not want to build public traction around a brand name only to discover it is weakly protected.</p>
+      <h3>Not documenting your original systems</h3>
+      <p>Some of the most valuable assets in a creative business are processes and methods that live only in the founder's head.</p>
+      <h3>Building audience without asset strategy</h3>
+      <p>Visibility is useful, but visibility without ownership can create attention that is hard to convert into enterprise value.</p>
+      <h2>How to talk about IP when fundraising</h2>
+      <p>When founders talk about IP well, they show that the business has depth. You do not need to overcomplicate it. You simply need to explain:</p>
+      <ul> <li>what the business owns</li> <li>what has been protected</li> <li>why it matters commercially</li> <li>how it supports competitive advantage</li> <li>how it can scale</li> <li>how it contributes to revenue or future optionality</li> </ul>
+      <p>In other words, do not present IP as a side note. Present it as part of the business model.</p>
+      <h2>Final thoughts: creative work becomes investable when it becomes ownable, usable, and scalable</h2>
+      <p>For creative founders, your work can absolutely become an investable asset, but only when it is treated with business discipline. Ideas are exciting. Execution builds traction. But ownership builds value. The founders who stand out are often the ones who realise that <strong>intellectual property for creative startups</strong> is not just about protection from copying. It is about creating a business with assets that can hold value, attract capital, unlock partnerships, and scale beyond the founder's direct output. If you are building in the creative, digital, or tech space, now is the time to ask a sharper question: Are you just creating work, or are you building assets? Need support turning your ideas into a more investable business? NEXUS helps creative founders build with more clarity, strategy and growth in mind. Explore what support and opportunities we have, and how we can help you move forward. <a class="link" href="contact.html#enquiry">Get in touch</a></p>
+    </article>
+    <div class="article-foot">
+      <a class="link-arrow" href="insights.html"><span>All insights</span><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-primary" href="insights.html#briefing">Subscribe to the Briefing</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot on-black">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand foot-lockup" href="index.html"><img src="assets/brand/nexus-we-build-white.png" width="1012" height="344" loading="lazy" alt="NEXUS. We build businesses."></a>
+        <p>Helping technology businesses land, grow and scale in the UK, with China as our flagship corridor.</p>
+        <a class="btn btn-primary" href="contact.html">Talk to us</a>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div>
+          <h2 class="foot-h">Who we help</h2>
+          <ul>
+            <li><a href="institutions.html">Institutions</a></li>
+            <li><a href="international-companies.html">International companies</a></li>
+            <li><a href="uk-scale-ups.html">UK scale-ups</a></li>
+            <li><a href="business-plan-review.html">Business plan reviews and writing</a></li>
+            <li><a href="business-plan-partners.html">For accountants and advisers</a></li>
+            <li><a href="partner-with-nexus.html">Partner with NEXUS</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Explore</h2>
+          <ul>
+            <li><a href="asia-corridor.html">Asia corridor</a></li>
+            <li><a href="results.html">Results</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="about.html">About and team</a></li>
+            <li><a href="endorsing-role.html">Endorsing role</a></li>
+            <li><a href="insights.html">Insights</a></li>
+            <li><a href="https://nexusstartupdiaries.com" rel="noopener" target="_blank">NEXUS Startup Diaries</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">Contact</h2>
+          <ul>
+            <li><a href="contact.html">Talk to us</a></li>
+            <li><a href="mailto:build@nexuscreativehq.com">build@nexuscreativehq.com</a></li>
+            <li class="foot-social"><a href="https://www.linkedin.com/company/nexuscreativehq/" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://www.instagram.com/nexuscreativehq/" target="_blank" rel="noopener">Instagram</a>, <a href="https://x.com/NEXUSCREATIVEHQ" target="_blank" rel="noopener">X</a>, <a href="https://www.facebook.com/NEXUSCREATIVEHQ/" target="_blank" rel="noopener">Facebook</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>© 2026 NEXUS. NEXUS is the trading name of NEXUS Creative HQ Ltd, registered in England and Wales, company number 12667243, registered office Progress House, 404 Brighton Road, South Croydon, CR2 6AN.</p>
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+        <li><button class="btn-link" type="button" data-cookie-settings>Cookie settings</button></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
