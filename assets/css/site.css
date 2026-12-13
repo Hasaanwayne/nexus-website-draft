@@ -1291,3 +1291,36 @@ a.chip{transition:background-color .16s ease,color .16s ease,border-color .16s e
 .visa-stop{grid-column:1 / -1;padding:var(--s-4) var(--s-5);border:2px solid var(--fg);border-radius:var(--r);font-weight:600;background:var(--field-bg)}
 .field input[type="file"]{min-height:auto;padding:10px;border-style:dashed;cursor:pointer}
 .hero-media--panel{min-height:280px}
+
+/* =====================================================================================
+   Mark's launch updates, 13 Dec 2026
+   ===================================================================================== */
+/* home hero: three short points under the buttons */
+.hero-points{display:grid;gap:var(--s-5);width:100%;max-width:36em;margin-top:var(--s-5);padding-top:var(--s-5);border-top:1px solid rgba(255,255,255,.2)}
+.hero-points > li{display:grid;gap:var(--s-1);padding-left:var(--s-4);border-left:3px solid var(--yellow)}
+.hero-copy .hero-points p{max-width:none}
+.hero-point-t{font-weight:600;font-size:var(--t-body);line-height:1.35;color:var(--fg)}
+.hero-points p:not(.hero-point-t){font-size:var(--t-small);line-height:1.55;color:var(--fg-2)}
+/* selected partners: six logos, three a row on wide screens */
+@media (min-width:768px){.logos.logos--6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* UK scale-ups: the challenge list */
+.challenge-copy ul.bullets{display:grid;gap:var(--s-2);max-width:40em;padding-left:1.25em;list-style:square;font-weight:600}
+.challenge-copy ul.bullets ::marker{color:var(--fg)}
+/* About: the team's collective expertise, under the team photos */
+.collective{display:grid;gap:var(--s-5);max-width:58em;margin-top:var(--head-gap);padding-top:var(--head-gap);border-top:1px solid var(--line)}
+.collective-list{display:grid;gap:var(--s-5)}
+@media (min-width:900px){.collective-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-6) var(--gutter)}}
+.collective-list > li{display:grid;gap:var(--s-2);align-content:start;padding-top:var(--s-4);border-top:3px solid var(--black)}
+.collective-t{font:700 var(--t-h4)/1.3 var(--font-text)}
+.collective-list p:not(.collective-t){color:var(--fg-2)}
+/* Contact: WeChat QR code */
+.qr{max-width:180px}
+.qr img{display:block;width:100%;height:auto;border-radius:var(--r)}
+/* legal pages: the AI Policy's part headings and date line */
+.prose .legal-part{margin-top:var(--s-7);padding-top:var(--s-4);border-top:1px solid var(--line);font:600 var(--t-label)/1.4 var(--font-text);letter-spacing:.08em;text-transform:uppercase;color:var(--fg-2)}
+.legal-date{margin-top:var(--s-2);font-size:var(--t-small);color:var(--fg-2)}
+/* selected partners: square and tall marks get more height so all six read at a similar size */
+.logos--6 .logo img{height:76px;max-width:min(180px,100%)}
+/* WCAG 2.2 target size: tick boxes and radio buttons at least 24px */
+.check{grid-template-columns:24px minmax(0,1fr)}
+.check input{width:24px;height:24px;margin:0}

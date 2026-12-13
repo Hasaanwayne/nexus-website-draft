@@ -23,6 +23,9 @@
   var GOOGLE_ADS_CONVERSION_LABEL = '';  /* the conversion label for a business plan enquiry */
   /* Where every form posts (functions/api/enquiry.js on Cloudflare). Empty = draft mode: nothing is sent. */
   var ENQUIRY_ENDPOINT = '';
+  /* The marketing choice only appears once an advertising ID is set above. Until then the Cookie Policy says
+     "We do not use advertising cookies" (Mark, 13 Dec 2026), so the banner offers analytics only. */
+  var MARKETING_ON = !!(LINKEDIN_PARTNER_ID || GOOGLE_ADS_ID);
   var CONSENT_KEY = 'nexus-consent';
   var CONSENT_VERSION = 1;
   var ATTRIB_KEY = 'nexus-attrib';
@@ -361,11 +364,11 @@
     banner.hidden = true;
     banner.innerHTML =
       '<p class="cookie-title" id="cookie-title">Cookies on this site</p>' +
-      '<p>We use necessary cookies to make this site work. With your permission we would also use analytics cookies to see how the site is used, and marketing cookies to measure our advertising. <a class="link" href="cookies.html">Cookie Policy</a></p>' +
+      '<p>We use necessary cookies to make this site work. With your permission we would also use analytics cookies to see how the site is used' + (MARKETING_ON ? ', and marketing cookies to measure our advertising' : '') + '. <a class="link" href="cookies.html">Cookie Policy</a></p>' +
       '<div class="cookie-manage" id="cookie-manage" hidden>' +
         '<div class="check"><input type="checkbox" id="cookie-essential" checked disabled><label for="cookie-essential"><b>Necessary</b>Remember your cookie choice. Always on.</label></div>' +
         '<div class="check"><input type="checkbox" id="cookie-analytics"><label for="cookie-analytics"><b>Analytics</b>Google Analytics 4, loaded through Google Tag Manager, to count visits and enquiries by source. Off unless you turn it on.</label></div>' +
-        '<div class="check"><input type="checkbox" id="cookie-marketing"><label for="cookie-marketing"><b>Marketing</b>LinkedIn Insight Tag and Google Ads conversion tag, to measure our advertising campaigns. Off unless you turn it on.</label></div>' +
+        (MARKETING_ON ? '<div class="check"><input type="checkbox" id="cookie-marketing"><label for="cookie-marketing"><b>Marketing</b>LinkedIn Insight Tag and Google Ads conversion tag, to measure our advertising campaigns. Off unless you turn it on.</label></div>' : '') +
       '</div>' +
       '<div class="btn-row">' +
         '<button type="button" class="btn btn-primary" data-consent="accept">Accept all</button>' +
@@ -381,7 +384,7 @@
       if (act === 'accept') { saveConsent(true, true); closeBanner(); }
       else if (act === 'reject') { saveConsent(false, false); closeBanner(); }
       else if (act === 'manage') { setManage(b.getAttribute('aria-expanded') !== 'true'); }
-      else if (act === 'save') { saveConsent(doc.getElementById('cookie-analytics').checked, doc.getElementById('cookie-marketing').checked); closeBanner(); }
+      else if (act === 'save') { var mk = doc.getElementById('cookie-marketing'); saveConsent(doc.getElementById('cookie-analytics').checked, !!(mk && mk.checked)); closeBanner(); }
     });
     banner.addEventListener('keydown', function (e) { if (e.key === 'Escape' && consent) closeBanner(); });
   }
@@ -393,7 +396,7 @@
     mb.setAttribute('aria-expanded', open ? 'true' : 'false');
     banner.querySelector('[data-consent="save"]').hidden = !open;
     doc.getElementById('cookie-analytics').checked = analyticsAllowed();
-    doc.getElementById('cookie-marketing').checked = marketingAllowed();
+    var mk = doc.getElementById('cookie-marketing'); if (mk) mk.checked = marketingAllowed();
   }
   function openBanner(manage) {
     if (!banner) buildBanner();
